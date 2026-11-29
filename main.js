@@ -288,6 +288,30 @@ const thumbnailOptions = [
   {
     fileName: "images/thumbnails/LizMarine.png",
     optionText: "Liz Marine",
+  },
+  {
+    fileName: "images/thumbnails/hSD14-001_Shirakami-Fubuki.png",
+    optionText: "Live Start Fubuki",
+  },
+  {
+    fileName: "images/thumbnails/hSD15-001_Juufuutei-Raden.png",
+    optionText: "Live Start Raden",
+  },
+  {
+    fileName: "images/thumbnails/hSD16-001_Sakura-Miko.png",
+    optionText: "Live Start Miko",
+  },
+  {
+    fileName: "images/thumbnails/hSD17-001_Hoshimachi-Suisei.png",
+    optionText: "Live Start Suisei",
+  },
+  {
+    fileName: "images/thumbnails/hSD18-001_Mori-Calliope.png",
+    optionText: "Live Start Calli",
+  },
+  {
+    fileName: "images/thumbnails/hSD19-001_Oozora-Subaru.png",
+    optionText: "Live Start Subaru",
   }
 ].sort((a, b) => {
   if (a.optionText > b.optionText) {
