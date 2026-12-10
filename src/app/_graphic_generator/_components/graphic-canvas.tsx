@@ -1,4 +1,7 @@
+'use client';
+
 import { loadImage } from "@/utils/images";
+import { useEffect, useRef } from "react";
 
 const rankToThumbnailProperties = new Map([
   [1, {dx: 73, dy: 211, dWidth: 649, dHeight: 649}],
@@ -36,90 +39,110 @@ interface GraphicCanvasProps {
 }
 
 export default function GraphicCanvas(props: GraphicCanvasProps) {
-  const canvas = <canvas></canvas>;
-  const ctx = canvas.getContext("2d");
-  
-  canvas.width = props.width;
-  canvas.height = props.height;
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!canvasRef.current) return;
 
-  const backgroundFileURL = URL.createObjectURL(props.backgroundFile)
-  const slotBordersFileURL = URL.createObjectURL(props.slotBordersFile)
-  const ranksFileURL = URL.createObjectURL(props.ranksFile)
-  let backgroundImage, slotBordersImage, ranksImage;
-  try {
-    [
-      backgroundImage, 
-      slotBordersImage, 
-      ranksImage,
-    ] = await Promise.all([
-      loadImage(backgroundFileURL),
-      loadImage(slotBordersFileURL),
-      loadImage(ranksFileURL),
-    ]);
-  } finally {
-    URL.revokeObjectURL(backgroundFileURL)
-    URL.revokeObjectURL(slotBordersFileURL)
-    URL.revokeObjectURL(ranksFileURL)
-  }
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d")!;
 
-  const rankToThumbnailImage = new Map();
-  const thumbnailImagePromises = [];
-  for (const [rank, thumbnailSrc] of props.rankToThumbnailSrc) {
-    const imagePromise = loadImage(thumbnailSrc);
-    imagePromise.then(image => rankToThumbnailImage.set(rank, image));
-    thumbnailImagePromises.push(imagePromise);
-  }
-  await Promise.all(thumbnailImagePromises);
-  
-  ctx.drawImage(backgroundImage, 0, 0);
-  for (const [rank, thumbnailImage] of rankToThumbnailImage) {
-    const {dx, dy, dWidth, dHeight} = rankToThumbnailProperties.get(rank)!;
-    ctx.drawImage(thumbnailImage, dx, dy, dWidth, dHeight);
-  }
-  ctx.drawImage(slotBordersImage, 0, 0);
-  ctx.drawImage(ranksImage, 0, 0);
+    async function generate() {
+      const backgroundFileURL = props.backgroundFile ? URL.createObjectURL(props.backgroundFile) : null;
+      const slotBordersFileURL = props.slotBordersFile ? URL.createObjectURL(props.slotBordersFile): null;
+      const ranksFileURL = props.ranksFile ? URL.createObjectURL(props.ranksFile): null;
 
-  ctx.textBaseline = "middle";
+      let backgroundImage: HTMLImageElement | null, slotBordersImage: HTMLImageElement | null, ranksImage: HTMLImageElement | null;
+      try {
+        [backgroundImage, slotBordersImage, ranksImage] = await Promise.all([
+          backgroundFileURL ? loadImage(backgroundFileURL) : null,
+          slotBordersFileURL ? loadImage(slotBordersFileURL) : null,
+          ranksFileURL ? loadImage(ranksFileURL) : null,
+        ]);
+      } finally {
+        if (backgroundFileURL) {
+          URL.revokeObjectURL(backgroundFileURL);
+        }
+        if (slotBordersFileURL) {
+          URL.revokeObjectURL(slotBordersFileURL);
+        }
+        if (ranksFileURL) {
+          URL.revokeObjectURL(ranksFileURL);
+        }
+      }
 
-  ctx.font = '83px "American Captain", sans-serif';
-  ctx.lineWidth = 3;
-  ctx.letterSpacing = "-3px";
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#ffeaa5";
-  ctx.strokeStyle = "#4f5961";
-  ctx.fillText(props.title, 960, 171, 1200);
-  ctx.strokeText(props.title, 960, 171, 1200);
+      const rankToThumbnailImage = new Map();
+      const thumbnailImagePromises = [];
+      for (const [rank, thumbnailSrc] of props.rankToThumbnailSrc) {
+        const imagePromise = loadImage(thumbnailSrc);
+        imagePromise.then(image => rankToThumbnailImage.set(rank, image));
+        thumbnailImagePromises.push(imagePromise);
+      }
+      await Promise.all(thumbnailImagePromises);
+      
+      if (backgroundImage) {
+        ctx.drawImage(backgroundImage, 0, 0);
+      }
+      for (const [rank, thumbnailImage] of rankToThumbnailImage) {
+        const {dx, dy, dWidth, dHeight} = rankToThumbnailProperties.get(rank)!;
+        ctx.drawImage(thumbnailImage, dx, dy, dWidth, dHeight);
+      }
+      if (slotBordersImage) {
+        ctx.drawImage(slotBordersImage, 0, 0);
+      }
+      if (ranksImage) {
+        ctx.drawImage(ranksImage, 0, 0);
+      }
 
-  ctx.font = '56px "American Captain", sans-serif';
-  ctx.lineWidth = 3;
-  ctx.letterSpacing = "-2px";
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#000000";
-  ctx.fillText(props.topRightText, 1844, 80);
-  ctx.strokeText(props.topRightText, 1844, 80);
+      ctx.textBaseline = "middle";
 
-  ctx.font = '69px "American Captain", sans-serif';
-  ctx.lineWidth = 3;
-  ctx.letterSpacing = "-2px";
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#000000";
-  ctx.fillText(props.bottomLeftText, 76, 1035);
-  ctx.strokeText(props.bottomLeftText, 76, 1035);
+      if (props.title) {
+        ctx.font = '83px "American Captain", sans-serif';
+        ctx.lineWidth = 3;
+        ctx.letterSpacing = "-3px";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffeaa5";
+        ctx.strokeStyle = "#4f5961";
+        ctx.fillText(props.title, 960, 171, 1200);
+        ctx.strokeText(props.title, 960, 171, 1200);
+      }
 
-  ctx.textBaseline = "bottom";
-  ctx.fillStyle = "#000000";
-  ctx.strokeStyle = "#ffffff";
-  ctx.letterSpacing = "-2px";
-  ctx.textAlign = "center";
-  for (const [rank, participantName] of props.rankToParticipantName) {
-    const {x, y, maxWidth, fontSize, lineWidth} = rankToParticipantNameProperties.get(rank)!;
-    ctx.font = `${fontSize} "American Captain", sans-serif`;
-    ctx.lineWidth = lineWidth;
-    ctx.fillText(participantName, x, y, maxWidth);
-    ctx.strokeText(participantName, x, y, maxWidth);
-  }
+      if (props.topRightText) {
+        ctx.font = '56px "American Captain", sans-serif';
+        ctx.lineWidth = 3;
+        ctx.letterSpacing = "-2px";
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#000000";
+        ctx.fillText(props.topRightText, 1844, 80);
+        ctx.strokeText(props.topRightText, 1844, 80);
+      }
 
-  return canvas;
+      if (props.bottomLeftText) {
+        ctx.font = '69px "American Captain", sans-serif';
+        ctx.lineWidth = 3;
+        ctx.letterSpacing = "-2px";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#000000";
+        ctx.fillText(props.bottomLeftText, 76, 1035);
+        ctx.strokeText(props.bottomLeftText, 76, 1035);
+      }
+
+      ctx.textBaseline = "bottom";
+      ctx.fillStyle = "#000000";
+      ctx.strokeStyle = "#ffffff";
+      ctx.letterSpacing = "-2px";
+      ctx.textAlign = "center";
+      for (const [rank, participantName] of props.rankToParticipantName) {
+        const {x, y, maxWidth, fontSize, lineWidth} = rankToParticipantNameProperties.get(rank)!;
+        ctx.font = `${fontSize} "American Captain", sans-serif`;
+        ctx.lineWidth = lineWidth;
+        ctx.fillText(participantName, x, y, maxWidth);
+        ctx.strokeText(participantName, x, y, maxWidth);
+      }
+    }
+    generate();
+  });
+
+  return <canvas ref={canvasRef} height={props.height} width={props.width}></canvas>;
 }
