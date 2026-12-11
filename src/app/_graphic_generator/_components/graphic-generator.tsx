@@ -3,33 +3,35 @@
 import React, { useState } from "react";
 import GraphicCanvas from "./graphic-canvas";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const thumbnailOptions = [
   {
-    fileName: "/thumbnails/hBP03-006_Inugami-Korone.png",
+    fileName: `${basePath}/thumbnails/hBP03-006_Inugami-Korone.png`,
     optionText: "Inugami Korone",
   },
   {
-    fileName: "/thumbnails/hBP06-001_Raora-Panthera.png",
+    fileName: `${basePath}/thumbnails/hBP06-001_Raora-Panthera.png`,
     optionText: "Raora Panthera",
   },
   {
-    fileName: "/thumbnails/hBP06-003_Kazama-Iroha.png",
+    fileName: `${basePath}/thumbnails/hBP06-003_Kazama-Iroha.png`,
     optionText: "Kazama Iroha",
   },
   {
-    fileName: "/thumbnails/hBP06-004_Nakiri-Ayame.png",
+    fileName: `${basePath}/thumbnails/hBP06-004_Nakiri-Ayame.png`,
     optionText: "Nakiri Ayame",
   },
   {
-    fileName: "/thumbnails/hEB01-001_Tokino-Sora.png",
+    fileName: `${basePath}/thumbnails/hEB01-001_Tokino-Sora.png`,
     optionText: "Summer Sora",
   },
   {
-    fileName: "/thumbnails/hEB01-002_Houshou-Marine.png",
+    fileName: `${basePath}/thumbnails/hEB01-002_Houshou-Marine.png`,
     optionText: "Summer Marine",
   },
   {
-    fileName: "/thumbnails/hEB01-003_Hakui-Koyori.png",
+    fileName: `${basePath}/thumbnails/hEB01-003_Hakui-Koyori.png`,
     optionText: "Summer Koyori",
   }
 ].sort((a, b) => {
@@ -87,6 +89,7 @@ export default function GraphicGenerator() {
   };
 
   // TODO: default to empty string?
+  // TODO: fix scenario where value of participant name changes back to empty string (e.g. need to delete entry)
   function participantNameChangeHandler(rank: number) {
     return (e: React.ChangeEvent<HTMLInputElement>): void => {
       setRankToParticipantName(new Map(rankToParticipantName).set(rank, e.target.value));
@@ -94,6 +97,7 @@ export default function GraphicGenerator() {
   }
 
   // TODO: default to empty string?
+  // TODO: fix scenario where value of thumbnail src changes back to empty string (e.g. need to delete entry)
   function thumbnailSrcChangeHandler(rank: number) {
     return (e: React.ChangeEvent<HTMLSelectElement>): void => {
       setRankToThumbnailSrc(new Map(rankToThumbnailSrc).set(rank, e.target.value));
