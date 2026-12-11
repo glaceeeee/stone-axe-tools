@@ -8,19 +8,19 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const thumbnailOptions = [
   {
     fileName: `${basePath}/thumbnails/hBP03-006_Inugami-Korone.png`,
-    optionText: "Inugami Korone",
+    optionText: "Korone",
   },
   {
     fileName: `${basePath}/thumbnails/hBP06-001_Raora-Panthera.png`,
-    optionText: "Raora Panthera",
+    optionText: "Raora",
   },
   {
     fileName: `${basePath}/thumbnails/hBP06-003_Kazama-Iroha.png`,
-    optionText: "Kazama Iroha",
+    optionText: "Iroha",
   },
   {
     fileName: `${basePath}/thumbnails/hBP06-004_Nakiri-Ayame.png`,
-    optionText: "Nakiri Ayame",
+    optionText: "Ayame",
   },
   {
     fileName: `${basePath}/thumbnails/hEB01-001_Tokino-Sora.png`,
@@ -33,6 +33,154 @@ const thumbnailOptions = [
   {
     fileName: `${basePath}/thumbnails/hEB01-003_Hakui-Koyori.png`,
     optionText: "Summer Koyori",
+  },
+  {
+    fileName: `${basePath}/thumbnails/GigiCece.png`,
+    optionText: "Autofister",
+  },
+  {
+    fileName: `${basePath}/thumbnails/GigiChloe.png`,
+    optionText: "Gigi Chloe",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP01-006_Takanashi-Kiara.png`,
+    optionText: "Kiara",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP02-004_Sakamata-Chloe.png`,
+    optionText: "Chloe",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP04-001_Hakui-Koyori.png`,
+    optionText: "White Koyori",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP04-002_Juufuutei-Raden_OUR.png`,
+    optionText: "Raden OUR",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD12-001_Shiori-Novella.png`,
+    optionText: "Shiori",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD13-002_Gigi-Murin.png`,
+    optionText: "Gigi",
+  },
+  {
+    fileName: `${basePath}/thumbnails/KoyoriIroha.png`,
+    optionText: "White Koyori Iroha",
+  },
+  {
+    fileName: `${basePath}/thumbnails/BibooShiori.png`,
+    optionText: "BibooShiori",
+  },
+  {
+    fileName: `${basePath}/thumbnails/ShioriBiboo.png`,
+    optionText: "ShioriBiboo",
+  },
+  {
+    fileName: `${basePath}/thumbnails/SoraKiara.png`,
+    optionText: "Sora Kiara",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP01-007_Hoshimachi-Suisei.png`,
+    optionText: "Suisei",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP02-007_Mori-Calliope.png`,
+    optionText: "Mori Calliope",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP06_Roboco.png`,
+    optionText: "Roboco",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP06-002_Isaki-Riona.png`,
+    optionText: "Riona",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD06-001_Kazama-Iroha.png`,
+    optionText: "Starter Iroha",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD10-Rindo-Chihaya.png`,
+    optionText: "Chihaya",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP06-008_Natsuiro-Matsuri.png`,
+    optionText: "Matsuri",
+  },
+  {
+    fileName: `${basePath}/thumbnails/RionaChihaya.png`,
+    optionText: "Riona Chihaya",
+  },
+  {
+    fileName: `${basePath}/thumbnails/GigiMarine.png`,
+    optionText: "Gigi Marine",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP02-003_Houshou-Marine.png`,
+    optionText: "Red Marine",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-001_Tsunomaki-Watame.png`,
+    optionText: "White Watame",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-002_VestiaZeta.png`,
+    optionText: "Zeta",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-003_Ookami-Mio.png`,
+    optionText: "Mio",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-004_Akai-Haato.png`,
+    optionText: "Haachama",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-005_Ouro-Kronii.png`,
+    optionText: "Kronii",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-006_Azki.png`,
+    optionText: "Purple Azki",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP07-007_Momosuzu-Nene.png`,
+    optionText: "Nene",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD13-001_Elizabeth-Rose-Bloodflame.png`,
+    optionText: "Elizabeth Rose Bloodflame",
+  },
+  {
+    fileName: `${basePath}/thumbnails/LizMarine.png`,
+    optionText: "Liz Marine",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD14-001_Shirakami-Fubuki.png`,
+    optionText: "Live Start Fubuki",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD15-001_Juufuutei-Raden.png`,
+    optionText: "Live Start Raden",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD16-001_Sakura-Miko.png`,
+    optionText: "Live Start Miko",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD17-001_Hoshimachi-Suisei.png`,
+    optionText: "Live Start Suisei",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD18-001_Mori-Calliope.png`,
+    optionText: "Live Start Calli",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hSD19-001_Oozora-Subaru.png`,
+    optionText: "Live Start Subaru",
   }
 ].sort((a, b) => {
   if (a.optionText > b.optionText) {
