@@ -1,0 +1,19 @@
+.generatorContainer {
+  display: flex;
+}
+
+.fieldsContainer {
+  flex: 0 0 auto;
+}
+
+.canvasContainer {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.canvasContainer canvas {
+  width: 100%;
+  height: auto;
+}
