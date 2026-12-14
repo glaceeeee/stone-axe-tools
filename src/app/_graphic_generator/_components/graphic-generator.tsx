@@ -182,6 +182,18 @@ const thumbnailOptions = [
   {
     fileName: `${basePath}/thumbnails/hSD19-001_Oozora-Subaru.png`,
     optionText: "Live Start Subaru",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP04-007_Anya-Melfissa.png`,
+    optionText: "Anya",
+  },
+  {
+    fileName: `${basePath}/thumbnails/hBP06-005_Hakos-Baelz.png`,
+    optionText: "Bae",
+  },
+  {
+    fileName: `${basePath}/thumbnails/BaeLizMioOshi.png`,
+    optionText: "Bae Liz with Mio oshi",
   }
 ].sort((a, b) => {
   if (a.optionText > b.optionText) {
