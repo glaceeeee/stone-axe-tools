@@ -192,7 +192,7 @@ const thumbnailOptions = [
     optionText: "Bae",
   },
   {
-    fileName: `${basePath}/thumbnails/BaeLizMioOshi.png`,
+    fileName: `${basePath}/thumbnails/BaeLizMioOshi2.png`,
     optionText: "Bae Liz with Mio oshi",
   }
 ].sort((a, b) => {
